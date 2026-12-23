@@ -20,13 +20,17 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{enumitem}
 
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{PT Serif}}
-\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{PT Sans}}
-\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{PT Mono}}
+\setmainfont{PT Serif}
+\setsansfont{PT Sans}
+\setmonofont{PT Mono}
 \onehalfspacing
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \setlength{\headheight}{17pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.75}
 \emergencystretch=2em
 \clubpenalty=10000
 \widowpenalty=10000

@@ -1,0 +1,52 @@
+% Assignment sheet: layout based on the provided coursework sample.
+\thispagestyle{empty}
+\begingroup
+\setstretch{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\IfFontExistsTF{Liberation Serif}{\fontspec{Liberation Serif}}{\fontspec{PT Serif}}
+\newcommand{\assignmentline}[2]{%
+  \sbox0{#1}\noindent\usebox0\underline{\makebox[\dimexpr\linewidth-\wd0\relax][l]{#2}}\par}
+\noindent\begin{minipage}[t]{165mm}
+{\centering
+\fontsize{12pt}{14pt}\selectfont
+МИНИСТЕРСТВО СЕЛЬСКОГО ХОЗЯЙСТВА\\
+РОССИЙСКОЙ ФЕДЕРАЦИИ\par
+\fontsize{14pt}{16pt}\selectfont
+Российский государственный аграрный университет – МСХА\\
+имени К.А. Тимирязева\par
+\vspace{16pt}
+Институт экономики и управления АПК\\
+Кафедра статистики и кибернетики\par
+\vspace{59pt}
+\fontsize{12pt}{14pt}\selectfont\bfseries
+ЗАДАНИЕ\\
+НА КУРСОВОЙ ПРОЕКТ (КП)\par}
+\fontsize{14pt}{16pt}\selectfont
+\assignmentline{\textbf{Обучающийся} }{Галеев Султан Азатович, группа ДЭ-21-25.}
+\assignmentline{\textbf{Тема КП:} }{«Приложение для составления и синхронизации списков}
+\assignmentline{}{дел (to-do list) для предприятий АПК».}
+\assignmentline{Исходные данные к работе: }{два персональных компьютера, одна}
+\assignmentline{}{локальная сеть, язык Python, библиотеки PySide6 и FastAPI, база SQLite.}
+\assignmentline{}{Учебная литература и документация по разработке приложений.}
+\assignmentline{Перечень подлежащих разработке в работе вопросов: }{Определить}
+\assignmentline{}{требования к общему списку задач предприятия АПК; спроектировать}
+\assignmentline{}{базу данных и обмен между двумя клиентами; реализовать добавление,}
+\assignmentline{}{редактирование, удаление, отметку выполнения, поиск, фильтрацию,}
+\assignmentline{}{статистику и экспорт TXT; проверить правильность обработки запросов} 
+\assignmentline{}{и работу приложения на двух компьютерах в локальной сети.}
+\assignmentline{Перечень дополнительного материала: }{схемы архитектуры и}
+\assignmentline{}{алгоритмов, таблицы, снимки интерфейса, исходные файлы проекта} 
+\assignmentline{}{и результаты тестирования.}
+\assignmentline{}{}
+\assignmentline{}{}
+\vspace{24pt}
+Дата выдачи задания\hfill{\fontsize{12pt}{14pt}\selectfont «\rule{18pt}{0.4pt}»\rule{102pt}{0.4pt}202\rule{12pt}{0.4pt}г.}\par
+\vspace{14pt}
+Руководитель (подпись, ФИО)\hfill\rule{108pt}{0.4pt}\hspace*{40pt}\par
+\vspace{14pt}
+Задание принял к исполнению (подпись обучающегося)\hfill\rule{108pt}{0.4pt}\par
+\hfill{\fontsize{12pt}{14pt}\selectfont «\rule{18pt}{0.4pt}»\rule{102pt}{0.4pt}202\rule{12pt}{0.4pt}г.}\par
+\end{minipage}\par
+\endgroup
+\clearpage

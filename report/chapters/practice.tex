@@ -2,34 +2,52 @@
 
 \section{Состав проекта и запуск}
 
-Серверная часть содержит пять маршрутов HTTP и операции с SQLite. Настольный клиент выводит окно PySide6 и обрабатывает действия пользователя. Для установки библиотек предусмотрен файл зависимостей, для запуска на Windows используются командные файлы \path{START.bat}, \path{SERVER_ONLY.bat} и \path{CLIENT_OTHER_PC.bat}. Состав основных файлов приложения приведён в таблице \ref{tab:project-files}.
+Серверная часть содержит пять маршрутов HTTP и операции с SQLite. Клиент PySide6 отвечает за графический интерфейс и действия пользователя. Исходный код, зависимости, тесты и инструкция размещены в открытом репозитории GitHub \cite{todogithub}:
+
+\noindent\url{https://github.com/Leis4/todo-sync}.
+
+Иерархия каталогов и назначение основных файлов приведены в таблице \ref{tab:project-files}. Вложенные строки обозначают содержимое соответствующего каталога.
 
 \begin{table}[H]
-\caption{Основные файлы приложения}
+\caption{Структура каталогов и файлов проекта}
 \label{tab:project-files}
-\small\centering\renewcommand{\arraystretch}{1.23}
-\begin{tabularx}{\textwidth}{|L{53mm}|Y|}
+\small\centering\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|L{61mm}|Y|}
 \hline
-Файл & Назначение \\
+Путь в проекте & Назначение \\
 \hline
-server.py & Сервер FastAPI и хранение задач в SQLite \\
+\textbf{todo-sync/} & Корневой каталог проекта \\
 \hline
-client.py & Окно PySide6, список дел и обработка кнопок \\
+\hspace*{2mm}\href{https://github.com/Leis4/todo-sync/blob/main/server.py}{\texttt{server.py}} & Сервер FastAPI и операции с SQLite \\
 \hline
-requirements.txt & Библиотеки для установки на двух компьютерах \\
+\hspace*{2mm}\href{https://github.com/Leis4/todo-sync/blob/main/client.py}{\texttt{client.py}} & Клиент PySide6 и обработка действий пользователя \\
 \hline
-START.bat & Запуск сервера и двух клиентов на одном ПК \\
+\hspace*{2mm}\path{requirements.txt}\newline\hspace*{2mm}\path{requirements-dev.txt} & Зависимости приложения и средства тестирования \\
 \hline
-SERVER\_ONLY.bat & Запуск сервера на первом ПК \\
+\hspace*{2mm}\path{START.bat}\newline\hspace*{2mm}\path{SERVER_ONLY.bat}\newline\hspace*{2mm}\path{CLIENT_OTHER_PC.bat} & Запуск двух клиентов, сервера на первом ПК и клиента на втором ПК соответственно \\
 \hline
-CLIENT\_OTHER\_PC.bat & Запуск клиента на втором ПК \\
+\hspace*{2mm}\href{https://github.com/Leis4/todo-sync/blob/main/README.md}{\texttt{README.md}}, \texttt{README.txt} & Описание проекта и инструкция по запуску \\
 \hline
-README.txt & Инструкция по запуску \\
+\hspace*{2mm}\textbf{tests/} & Автоматические тесты \\
 \hline
-\path{tasks.db} & Файл SQLite с общим списком задач; создаётся при первом запуске \\
+\hspace*{6mm}\href{https://github.com/Leis4/todo-sync/blob/main/tests/test_server.py}{\texttt{test\_server.py}} & Проверки HTTP-операций сервера \\
+\hline
+\hspace*{2mm}\textbf{report/} & Пояснительная записка и материалы к ней \\
+\hline
+\hspace*{6mm}\texttt{main.tex}, \texttt{timcw.sty} & Основной документ LaTeX и стиль оформления \\
+\hline
+\hspace*{6mm}\texttt{chapters/}, \texttt{figures/} & Текст глав, схемы и снимки интерфейса \\
+\hline
+\hspace*{6mm}\texttt{bibliography.tex}\newline\hspace*{6mm}\texttt{appendices.tex} & Список источников и приложения \\
+\hline
+\hspace*{6mm}\texttt{main.pdf} & Собранная пояснительная записка \\
+\hline
+\hspace*{2mm}\texttt{.github/workflows/} & Автоматическая сборка PDF \\
 \hline
 \end{tabularx}
 \end{table}
+
+Файл \path{tasks.db} не входит в исходный репозиторий: он создаётся сервером при первом запуске.
 
 На обоих компьютерах устанавливается Python и библиотеки из файла \path{requirements.txt}. На первом ПК командой \path{START.bat} запускаются сервер и два клиента для локальной проверки. Для работы в сети на первом ПК открывают \path{SERVER_ONLY.bat}, а на втором \path{CLIENT_OTHER_PC.bat} и вводят IP-адрес первого компьютера. Сам сервер использует порт 8000. Клиент первого ПК может обращаться к адресу \texttt{127.0.0.1}; второму нужен реальный локальный IPv4-адрес первого ПК.
 

@@ -1,0 +1,43 @@
+\chapter*{Приложение В}
+\phantomsection\addcontentsline{toc}{chapter}{Приложение В. Архитектура и структура приложения}
+\begin{center}\textbf{Архитектура и структура приложения}\end{center}
+
+Клиенты PySide6 обращаются по HTTP к серверу FastAPI. Сервер хранит задачи в SQLite; список обновляется каждые две секунды.
+
+\begingroup
+\renewcommand{\thefigure}{В.\arabic{figure}}
+\setcounter{figure}{0}
+\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+\centering\includegraphics[width=.66\textwidth]{figures/arch.pdf}
+\caption{Связи компонентов приложения на двух компьютерах}
+\end{figure}
+\endgroup
+
+\noindent Репозиторий: \href{https://github.com/Leis4/todo-sync}{https://github.com/Leis4/todo-sync}.
+
+\noindent Структура репозитория (основные файлы и каталоги):
+\begingroup\singlespacing\fontsize{11pt}{12.5pt}\selectfont
+\begin{verbatim}
+todo-sync/
+|-- server.py                 сервер FastAPI, SQLite
+|-- client.py                 интерфейс PySide6, HTTP
+|-- requirements.txt          зависимости приложения
+|-- requirements-dev.txt      зависимости для тестов
+|-- START.bat                 запуск сервера и 2 клиентов
+|-- SERVER_ONLY.bat           запуск сервера на первом ПК
+|-- CLIENT_OTHER_PC.bat       подключение второго ПК
+|-- README.md / README.txt    описание и запуск
+|-- tests/
+|   `-- test_server.py        тесты HTTP-операций
+|-- report/
+|   |-- main.tex, timcw.sty    документ LaTeX и стиль
+|   |-- chapters/             теоретическая и практическая части
+|   |-- figures/              схемы и снимки интерфейса
+|   |-- bibliography.tex      список источников
+|   |-- appendices.tex        приложения
+|   `-- main.pdf              пояснительная записка
+`-- .github/workflows/        автоматическая сборка PDF
+\end{verbatim}
+\endgroup
+\noindent Файл \path{tasks.db} создаётся сервером при первом запуске.
